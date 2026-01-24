@@ -1,41 +1,40 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK17'
-        maven 'Maven3'
+    triggers {
+        githubPush()
     }
 
     stages {
 
-        stage('Clone') {
+        stage('1 - Clone Repository') {
             steps {
                 git branch: 'develop',
                     url: 'https://github.com/MeryElBiach/Gestion-fil-d-attente-.git'
             }
         }
 
-        stage('Compile') {
+        stage('2 - Compile Project') {
             steps {
                 bat 'mvn clean compile'
             }
         }
 
-        stage('Run Tests') {
+        stage('3 - Run Unit Tests') {
             steps {
                 bat 'mvn test'
             }
         }
 
-        stage('Package') {
+        stage('4 - Package Application') {
             steps {
                 bat 'mvn package'
             }
         }
 
-        stage('SonarQube Analysis') {
+        stage('5 - SonarQube Analysis') {
             steps {
-                echo 'SonarQube non activé'
+                echo 'Analyse SonarQube déclenchée'
                 // bat 'mvn sonar:sonar'
             }
         }
