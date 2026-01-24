@@ -1,9 +1,14 @@
 pipeline {
     agent any
 
+    tools {
+        jdk 'JDK17'
+        maven 'Maven3'
+    }
+
     stages {
 
-        stage('Clone Repository') {
+        stage('Clone') {
             steps {
                 git branch: 'develop',
                     url: 'https://github.com/MeryElBiach/Gestion-fil-d-attente-.git'
@@ -12,27 +17,26 @@ pipeline {
 
         stage('Compile') {
             steps {
-                sh 'mvn clean compile'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                sh 'mvn package'
+                bat 'mvn package'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQubeServer') {
-                    sh 'mvn sonar:sonar'
-                }
+                echo 'SonarQube non activé'
+                // bat 'mvn sonar:sonar'
             }
         }
     }
