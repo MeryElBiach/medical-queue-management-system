@@ -25,6 +25,11 @@ pipeline {
                 bat 'mvn test'
             }
         }
+       post {
+    always {
+        junit 'target/surefire-reports/*.xml'
+    }
+}
 
         stage('4 - Package Application') {
             steps {
