@@ -1,6 +1,7 @@
 package com.clinique.beans;
+import java.io.Serializable;
+public class Medecin extends User implements Serializable {
 
-public class Medecin extends User {
 	private int medecinId;
 
 

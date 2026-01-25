@@ -1,11 +1,11 @@
 package com.clinique.beans;
-
-public class Patient extends User {
+import java.io.Serializable;
+public class Patient extends User implements Serializable {
 
     private int id;  
     private int nbRdv;  
 
-
+  
 
     public Patient() {
         setRole(Role.PATIENT);
@@ -17,10 +17,11 @@ public class Patient extends User {
     }
 
 
+    @Override
     public int getId() {
         return id;
     }
-
+    @Override
     public void setId(int id) {
         this.id = id;
     }
