@@ -25,11 +25,6 @@ pipeline {
                 bat 'mvn test'
             }
         }
-       post {
-    always {
-        junit 'target/surefire-reports/*.xml'
-    }
-}
 
         stage('4 - Package Application') {
             steps {
@@ -39,15 +34,17 @@ pipeline {
 
         stage('5 - SonarQube Analysis') {
             steps {
-        withSonarQubeEnv('SonarQubeServer') {
-            bat 'mvn clean verify sonar:sonar'
+                withSonarQubeEnv('SonarQubeServer') {
+                    bat 'mvn clean verify sonar:sonar'
+                }
+            }
         }
-    }
-}
-
     }
 
     post {
+        always {
+            junit 'target/surefire-reports/*.xml'
+        }
         success {
             echo 'BUILD SUCCESS'
         }
