@@ -34,10 +34,12 @@ pipeline {
 
         stage('5 - SonarQube Analysis') {
             steps {
-                echo 'Analyse SonarQube déclenchée'
-                // bat 'mvn sonar:sonar'
-            }
+        withSonarQubeEnv('SonarQubeServer') {
+            bat 'mvn clean verify sonar:sonar'
         }
+    }
+}
+
     }
 
     post {
