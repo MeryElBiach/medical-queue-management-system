@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: clinique_db
+    ports:
+      - "3306:3306"
+    networks:
+      - clinique-net
+
+  tomcat:
+    image: meryelbiach/gestion-fil-attente:1.0
+    container_name: tomcat
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql
+    networks:
+      - clinique-net
+
+networks:
+  clinique-net:
