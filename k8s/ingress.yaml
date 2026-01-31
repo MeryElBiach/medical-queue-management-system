@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: clinique-ingress
+  namespace: default
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: filattente.test
+      http:
+        paths:
+          - path: /clinique
+            pathType: Prefix
+            backend:
+              service:
+                name: clinique-app-service
+                port:
+                  number: 8080
