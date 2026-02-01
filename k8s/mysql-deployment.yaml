@@ -18,17 +18,28 @@ spec:
           image: mysql:8.0
           ports:
             - containerPort: 3306
+
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: secret
+              valueFrom:
+                secretKeyRef:
+                  name: clinique-secret
+                  key: DB_PASSWORD
+
             - name: MYSQL_DATABASE
-              value: clinique_db
+              valueFrom:
+                configMapKeyRef:
+                  name: clinique-config
+                  key: DB_NAME
+
           volumeMounts:
             - name: mysql-storage
               mountPath: /var/lib/mysql
+
       volumes:
         - name: mysql-storage
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: mysql-pvc
 ---
 apiVersion: v1
 kind: Service

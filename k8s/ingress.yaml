@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: filattente.test
+    - host: clinique.local
       http:
         paths:
           - path: /clinique
