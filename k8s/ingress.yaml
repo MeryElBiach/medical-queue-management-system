@@ -1,4 +1,5 @@
 apiVersion: networking.k8s.io/v1
+# Un Ingress n’est PAS un Service. Ce n’est PAS un LoadBalancer.C’est seulement : une règle de routage HTTP.
 kind: Ingress
 metadata:
   name: clinique-ingress
